@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Политика конфиденциальности — karusel-znaniy</title>
+<style>
+  body{margin:0;background:#0d1420;color:#e8e2d6;font-family:system-ui,sans-serif;line-height:1.6}
+  .wrap{max-width:860px;margin:0 auto;padding:32px 20px}
+  h1{font-size:1.6rem;color:#fff} h2{font-size:1.15rem;color:#ffb020;margin-top:1.6em}
+  table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1em 0}
+  td,th{border:1px solid #2a3548;padding:8px 10px;text-align:left;vertical-align:top}
+  th{color:#ffb020} code{background:#1a2332;padding:1px 5px;border-radius:4px}
+  a{color:#ffb020}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Политика конфиденциальности exam-apps (karusel-znaniy)</h1>
+<p>Версия 1.0 (2026-11-29). Приложения: География ОГЭ/ЕГЭ, История ЕГЭ, Литература ОГЭ/ЕГЭ.
+Разработчик: Елена Грюнберг / karusel-znaniy. Контакт: <a href="mailto:skrypnik.vova@gmail.com">skrypnik.vova@gmail.com</a></p>
+<p><strong>Нет аккаунтов, нет облачной синхронизации, нет продажи данных.</strong>
+Прогресс и личные данные хранятся только на устройстве. Никаких PII и идентификаторов устройства в аналитике.
+Аудио микрофона не хранится и не отправляется на наши серверы.</p>
+
+<h2>Инвентаризация сборов данных</h2>
+<table>
+<tr><th>Категория</th><th>Где хранится</th><th>Покидает устройство</th><th>Примечание</th></tr>
+<tr><td>Прогресс элементов/вариантов, результаты</td><td>device-local AsyncStorage</td><td>нет</td><td><code>element_progress_v1</code>, <code>variant-progress-v1</code>, <code>results</code></td></tr>
+<tr><td>Черновики эссе</td><td>device-local AsyncStorage</td><td>нет</td><td><code>essay-draft-&lt;id&gt;</code></td></tr>
+<tr><td>Свои образы и маршруты/дворцы памяти</td><td>device-local AsyncStorage</td><td>нет</td><td><code>@exam_mnemonic/user_v1</code>, <code>routes_v1</code></td></tr>
+<tr><td>Trial / sandbox / provider_mode / grant</td><td>device-local AsyncStorage</td><td>нет</td><td><code>@exam_access/*</code></td></tr>
+<tr><td>Кэш контент-паков и источник</td><td>device-local AsyncStorage</td><td>нет</td><td><code>@exam_content/*</code></td></tr>
+<tr><td>Мок-сессия, профиль</td><td>device-local AsyncStorage</td><td>нет</td><td><code>mock_v1</code>, <code>profile</code></td></tr>
+<tr><td>Микрофон/речь</td><td>не хранится</td><td>нет (на наши серверы)</td><td>аудио обрабатывает речевой сервис платформы/браузера; локально только распознанный текст; явное согласие перед первым использованием</td></tr>
+<tr><td>Покупки</td><td>grant-токен локально</td><td>нет (платёжные данные)</td><td>транзакции RuStore/Play; получаем grant-токен, не платёжные данные</td></tr>
+<tr><td>Контент-паки</td><td>HTTP GET к нашему GitHub Pages</td><td>да (запрос)</td><td>стандартные логи хостинга; без PII</td></tr>
+<tr><td>Аналитика (карусель-метрика)</td><td>device-local очередь + агрегаты</td><td>да, только с согласия и при opt-out=off</td><td>анонимные события {app, subject, event, ts, appVersion, platform, contentVersion}; без PII и идентификаторов устройства</td></tr>
+<tr><td>Отзывы</td><td>текст локально</td><td>нет (автоотправки нет)</td><td>mailto/форма только по инициативе пользователя</td></tr>
+</table>
+
+<h2>Аналитика</h2>
+<p>События: screen_view, session_start, trial_start, answer_reveal, purchase, feedback_submit.
+Поля: app, subject, event, ts, appVersion, platform, contentVersion — больше ничего.
+Очередь device-local (≤200); сетевой beacon (батч ≤50) только при явном согласии и выключенном opt-out.
+Opt-out доступен в Настройках («Отключить аналитику»). Паттерн очереди/батча переиспользован из
+LunoXod / Ivetta PDD, но идентификатор устройства удалён: события полностью анонимны.</p>
+
+<h2>Отзывы</h2>
+<p>Окно отзывов показывается ненавязчиво: после ≥3 завершённых сессий, не чаще раза в 30 дней,
+с кнопками «Больше не спрашивать» / «Позже». Оценка 4–5 → ссылка на отзыв в магазине/витрине;
+1–3 → приватный текст локально, отправка письмом только по желанию пользователя.</p>
+
+<h2>Микрофон / голосовой набор</h2>
+<p>Явное согласие перед первым использованием. Web: Web Speech API (ru-RU); аудио обрабатывается
+речевым сервисом браузера/платформы, не хранится и не отправляется на наши серверы; локально только
+распознанный текст, требующий обязательной ручной правки. Android: нативный SpeechRecognizer (релизный шаг),
+до него — ручной ввод.</p>
+
+<h2>Права пользователя</h2>
+<p>«Сбросить прогресс» удаляет результаты, триал и прогресс с устройства. Opt-out аналитики и отзыв
+согласия микрофона доступны в Настройках. Данные не продаются и не передаются третьим лицам,
+кроме описанных случаев (хостинг контент-паков, речевой сервис платформы, магазины покупок).</p>
+
+<p><a href="https://skrypnikvova-hue.github.io/karusel-znaniy/">← На витрину karusel-znaniy</a></p>
+</div>
+</body>
+</html>
